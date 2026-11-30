@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<head>
+  <title>Power Rackets Club</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #5b738b;
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* Main Layout matching your blue design */
+    .page-wrapper {
+      width: 100%;
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: 34% 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Left Photo Collage Card */
+    .collage-panel {
+      background-color: #e1edf7;
+      border-radius: 14px;
+      padding: 20px;
+      position: relative;
+      min-height: 620px;
+      overflow: hidden;
+    }
+
+    .photo {
+      position: absolute;
+      object-fit: cover;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+      background-color: #cbd8e6;
+    }
+
+    /* 5 tilted photos arranged like your mockup */
+    .photo-1 {
+      width: 48%;
+      height: 29%;
+      top: 4%;
+      left: 5%;
+      transform: rotate(-4deg);
+      z-index: 2;
+    }
+
+    .photo-2 {
+      width: 46%;
+      height: 25%;
+      top: 10%;
+      right: 6%;
+      transform: rotate(3deg);
+      z-index: 1;
+    }
+
+    .photo-3 {
+      width: 56%;
+      height: 30%;
+      top: 32%;
+      left: 4%;
+      transform: rotate(2deg);
+      z-index: 3;
+    }
+
+    .photo-4 {
+      width: 44%;
+      height: 28%;
+      top: 36%;
+      right: 5%;
+      transform: rotate(5deg);
+      z-index: 2;
+    }
+
+    .photo-5 {
+      width: 44%;
+      height: 28%;
+      bottom: 5%;
+      left: 34%;
+      transform: rotate(-4deg);
+      z-index: 1;
+    }
+
+    /* Right Side Column */
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Top Header Banner ("POWER RACKETS") */
+    .header-banner {
+      background-color: #87add4;
+      border-radius: 14px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .header-banner h1 {
+      color: #ffffff;
+      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Navigation Pills (like the pink reference website) */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+    }
+
+    .nav-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      background-color: #e1edf7;
+      color: #345071;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-btn:hover {
+      background-color: #cfe2f3;
+    }
+
+    .nav-btn.active {
+      background-color: #87add4;
+      color: #ffffff;
+    }
+
+    /* Main Content Box ("What is Power Rackets Club?") */
+    .content-box {
+      background-color: #e1edf7;
+      border-radius: 14px;
+      padding: 32px 36px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    .content-box h2 {
+      color: #345071;
+      font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+      font-weight: 800;
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+
+    .content-box p {
+      color: #556e87;
+      font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.45;
+      margin-bottom: 24px;
+    }
+
+    .content-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Gallery Grid for the Gallery tab */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 3px solid #ffffff;
+    }
+
+    /* Contact Form for the Contact Us tab */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 480px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid #87add4;
+      font-family: inherit;
+      font-size: 1rem;
+      color: #345071;
+    }
+
+    .submit-btn {
+      background-color: #345071;
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Responsive adjustments for smaller screens */
+    @media (max-width: 850px) {
+      .page-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .collage-panel {
+        min-height: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <!-- Left Photo Collage Panel -->
+    <aside class="collage-panel">
+      <!-- Replace photo1.jpg - photo5.jpg with your actual badminton photo filenames -->
+      <img src="c:\Users\doris\Desktop\Doris CSR\Grade 9 (2026-2027)\COMP\photo 1 .png" alt="Badminton action 1" class="photo photo-1" />
+      <img src="c:\Users\doris\Desktop\Doris CSR\Grade 9 (2026-2027)\COMP\photo 2.jpg" alt="Badminton action 2" class="photo photo-2" />
+      <img src="c:\Users\doris\Desktop\Doris CSR\Grade 9 (2026-2027)\COMP\photo 4.png" alt="Badminton team" class="photo photo-3" />
+      <img src="c:\Users\doris\Desktop\Doris CSR\Grade 9 (2026-2027)\COMP\photo 3 .png" alt="Badminton court" class="photo photo-4" />
+      <img src="c:\Users\doris\Desktop\Doris CSR\Grade 9 (2026-2027)\COMP\photo 5.png" alt="Badminton serve" class="photo photo-5" />
+    </aside> 
+
+    <!-- Right Content Column -->
+    <main class="right-column">
+      <!-- Top Header Banner -->
+      <header class="header-banner">
+        <h1>POWER RACKETS</h1>
+      </header>
+
+      <!-- Navigation Bar (from the pink reference website) -->
+      <nav class="nav-bar">
+        <button class="nav-btn active" onclick="showTab('home', this)">Home</button>
+        <button class="nav-btn" onclick="showTab('about', this)">About</button>
+        <button class="nav-btn" onclick="showTab('gallery', this)">Gallery</button>
+        <button class="nav-btn" onclick="showTab('contact', this)">Contact Us</button>
+      </nav>
+
+      <!-- Content Box -->
+      <section class="content-box">
+        <!-- HOME TAB (Exact text from your blue mockup) -->
+        <div id="home" class="tab-section active">
+          <h2>What is Power Rackets Club?</h2>
+          <p>
+            The Power Rackets Club helps students in opening their interests and views of Badminton with teamwork, endurance and agility
+          </p>
+          <p>
+            Making it a perfect sport for all to come and join in on the fun. And to create a better world from in or out of the court, a small action to the next.
+          </p>
+          <p>
+            Not only helping in being good at a sport but being a better person for your communities
+          </p>
+        </div>
+
+        <!-- ABOUT TAB -->
+        <div id="about" class="tab-section">
+          <h2>About Our Club</h2>
+          <p>
+            Power Rackets Club inspires students to learn how to play badminton and to have fun. 
+          </p>
+          <p>
+            To inspire, to help, to serve.
+          </p>
+        </div>
+
+        <!-- GALLERY TAB -->
+        <div id="gallery" class="tab-section">
+          <h2> Gallery</h2>
+          <div class="gallery-grid">
+            <img src="c:\Users\doris\Desktop\Doris CSR\Grade 9 (2026-2027)\COMP\photo 6.png" alt="Gallery 1" />
+            <img src="c:\Users\doris\Desktop\Doris CSR\Grade 9 (2026-2027)\COMP\photo 7.png" alt="Gallery 2" />
+            <img src="c:\Users\doris\Desktop\Doris CSR\Grade 9 (2026-2027)\COMP\photo 8.jpg" alt="Gallery 3" />
+            <img src="c:\Users\doris\Desktop\Doris CSR\Grade 9 (2026-2027)\COMP\photo 9.jpg" alt="Gallery 4" />
+          </div>
+        </div>
+
+        <!-- CONTACT US -->
+        <div id="contact" class="tab-section">
+          <h2>Contact Us</h2>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function showTab(tabId, clickedButton) {
+      // Hide all sections
+      document.querySelectorAll('.tab-section').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      // Remove active style from all nav buttons
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      // Show selected section and highlight clicked button
+      document.getElementById(tabId).classList.add('active');
+      clickedButton.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
